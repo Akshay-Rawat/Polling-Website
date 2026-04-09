@@ -28,6 +28,13 @@ export function createApp() {
     })
   )
 
+  app.get('/', (req, res) =>
+    res.json({
+      message: 'Polling API is running',
+      health: '/health',
+      docs: '/docs',
+    })
+  )
   app.get('/health', (req, res) => res.json({ ok: true }))
 
   swaggerMiddleware(app)
